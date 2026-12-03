@@ -1,0 +1,4 @@
+# Copy to /etc/default/offsite-backup and fill in.
+NAS=backupuser@nas.example.lan
+NAS_DEST=/volume1/backups/cloudkey
+NAS_KEY=/root/.ssh/nas-backup_ed25519

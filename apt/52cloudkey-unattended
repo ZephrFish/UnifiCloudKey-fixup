@@ -1,0 +1,8 @@
+// Security updates only, no automatic reboot, never touch board packages.
+Unattended-Upgrade::Automatic-Reboot "false";
+Unattended-Upgrade::Remove-Unused-Dependencies "false";
+Unattended-Upgrade::Package-Blacklist {
+    "ck-ui"; "ck-splash"; "ubnt-tools"; "base-files-deps-common";
+    "cloudkey-plus-apq8053-base-files"; "cloudkey-apq8053-initramfs";
+    "linux-image-3.18.44-ui-qcom"; "initramfs-tools";
+};

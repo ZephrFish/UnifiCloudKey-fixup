@@ -1,0 +1,9 @@
+[Unit]
+Description=Nightly copy of Gitea backups to the NAS
+
+[Timer]
+OnCalendar=04:45
+Persistent=true
+
+[Install]
+WantedBy=timers.target

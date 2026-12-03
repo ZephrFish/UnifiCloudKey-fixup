@@ -1,0 +1,24 @@
+# Gitea on the Cloud Key. Host networking: web on :3030, git SSH on :2223.
+# Finish setup in the browser at http://<cloudkey-ip>:3030/ on first start.
+services:
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    restart: unless-stopped
+    network_mode: host
+    user: "1000:1000"
+    entrypoint: ["/usr/local/bin/gitea", "web"]
+    volumes:
+      - /volume/gitea/data:/data
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      GITEA_WORK_DIR: /data
+      GITEA_CUSTOM: /data/gitea
+      GITEA__server__HTTP_PORT: "3030"
+      GITEA__server__START_SSH_SERVER: "true"
+      GITEA__server__SSH_LISTEN_PORT: "2223"
+      GITEA__server__SSH_PORT: "2223"
+      GITEA__database__DB_TYPE: sqlite3
+      GITEA__database__PATH: /data/gitea/gitea.db
+      GITEA__service__DISABLE_REGISTRATION: "true"
+      GITEA__service__REQUIRE_SIGNIN_VIEW: "true"

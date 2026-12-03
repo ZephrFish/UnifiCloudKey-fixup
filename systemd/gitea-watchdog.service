@@ -1,0 +1,7 @@
+[Unit]
+Description=Gitea health check
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/gitea-watchdog.sh
